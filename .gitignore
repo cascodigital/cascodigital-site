@@ -1,5 +1,5 @@
-# O agente de atendimento remoto nao e versionado aqui: sao 37 MB de binario
-# gerado no painel do TeamViewer. Ele vive em /dados/dockers/suporte/ no .46.
+# The remote-support agent is not versioned here: it is a ~37 MB binary
+# generated in the TeamViewer console and deployed separately to the support host.
 suporte/suporte_casco.exe
 *.exe
 .wrangler/

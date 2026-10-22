@@ -1,77 +1,110 @@
-<div align="center">
+# cascodigital-site-2026
 
-# Casco Digital — Site 2026
+Source of the Casco Digital company website and its remote-support page: static, dependency-free HTML/CSS/JS for a Brazilian IT managed services provider.
 
-**Site institucional e Central de Suporte da Casco Digital.**
+![License](https://img.shields.io/badge/license-MIT%20%28code%29-blue) ![HTML5](https://img.shields.io/badge/HTML5-CSS3-E34F26) ![Status](https://img.shields.io/badge/status-active-green)
 
-![Status](https://img.shields.io/badge/Status-Active-16A34A?style=flat-square)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-CSS3-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Social preview](site/assets/og-image.jpg)
 
-</div>
+## Overview
 
----
+A small business site needs to load fast on mobile, rank for a narrow set of services and turn visits
+into WhatsApp conversations, without a CMS or build pipeline to maintain. This repo holds two
+hand-written static sites in Brazilian Portuguese: the main website (Microsoft 365 migration and
+IT support services, plus a free diagnostics page) and a support page where existing customers
+download the remote-assistance agent. Each one is deployed to a different host.
 
-Estetica technical brutalism, paginas unicas responsivas, imagens WebP e fontes woff2
-subsetadas. Duas entregas, **hospedagens diferentes**:
+## Features
 
-| Pasta | Vai para | Como publica |
-|---|---|---|
-| `site/` | `cascodigital.com.br` | Cloudflare Pages, projeto `site-casco-digital` |
-| `suporte/` | `suporte.cascodigital.com.br` | container `suporte-remoto-web` no servidor `.46` |
+- Delivers single-file, responsive pages with no framework, no bundler and no runtime dependencies.
+- Runs two client-side tools on `/diagnostico`: an e-mail domain audit (SPF, DMARC and MX lookups through Cloudflare DNS-over-HTTPS) and a browser-based PC check (CPU, RAM, disk and GPU via WebGL).
+- Turns the contact form and service rows into pre-filled WhatsApp messages instead of sending e-mail from a backend.
+- Tracks `whatsapp_click`, `generate_lead`, `agent_download`, `tool_used` and `contact_click` events through a small `dataLayer` script consumed by Google Tag Manager (GA4 and Google Ads).
+- Includes the exported GTM container (`gtm-casco.json`) so tags, triggers and variables are versioned with the site.
+- Ships SEO basics: canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml`, `robots.txt` and a real `404.html`.
+- Uses WebP images and Latin-subset woff2 fonts (1.73 MB of TTF reduced to 105 KB).
 
-## Estrutura
+## How it works
 
 ```
-cascodigital-site-2026/
-├── site/
-│   ├── index.html          # Pagina unica, responsiva (desktop + mobile)
-│   ├── diagnostico.html    # Guardian (SPF/DMARC) + PC Inspector
-│   ├── 404.html
-│   ├── robots.txt / sitemap.xml
-│   ├── favicon.ico / apple-touch-icon.png
-│   └── assets/             # fontes woff2, imagens WebP, og-image
-└── suporte/
-    ├── index.html          # Central de Suporte: download do agente remoto
-    ├── favicon.ico / apple-touch-icon.png
-    └── assets/
+site/      --(wrangler pages deploy)-->  Cloudflare Pages  -->  cascodigital.com.br
+suporte/   --(rsync)----------------->  nginx container   -->  suporte.cascodigital.com.br
+
+browser --click/submit--> assets/track.js --dataLayer--> GTM --> GA4 / Google Ads
 ```
 
-O agente de atendimento remoto (`suporte_casco.exe`, ~37 MB, TeamViewer QuickSupport
-customizado) **nao e versionado** — ele e gerado no painel do TeamViewer e vive em
-`/dados/dockers/suporte/` no `.46`.
+- `site/` is published to Cloudflare Pages with `wrangler`; the Pages project is not connected to Git builds. The apex and `www` reach Pages through CNAME records.
+- `suporte/` is served by an nginx container on a separate host. The remote-support agent (`suporte_casco.exe`, a customized TeamViewer QuickSupport of about 37 MB) is generated in the TeamViewer console and is not versioned.
+- Without a `404.html`, Cloudflare Pages answers any unknown path with the home page and HTTP 200 (a soft 404), so the repo ships one.
+- Pages redirects `/page.html` to `/page` with a 308, so internal links, `canonical` tags and `sitemap.xml` all use the extension-less form.
 
-## Deploy
+## Requirements
 
-### site/ — Cloudflare Pages
+- Any static web server for local preview (for example `python3 -m http.server`)
+- Node.js 22+ and `wrangler` (run through `npx`) to deploy `site/`
+- A Cloudflare API token with Pages edit permission and the account ID
+- SSH/rsync access to the host serving `suporte/`
 
-O projeto **nao builda a partir do Git**: a publicacao e sempre por `wrangler`.
+## Quick start
+
+1. Clone the repo:
+
+   ```bash
+   git clone https://github.com/cascodigital/cascodigital-site-2026
+   cd cascodigital-site-2026
+   ```
+
+2. Serve the main site locally and open it in a browser:
+
+   ```bash
+   python3 -m http.server 8000 --directory site
+   # open http://localhost:8000/
+   ```
+
+## Configuration
+
+| Variable / key | Required | Default | Description |
+|---|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | Yes (deploy) | | API token with Cloudflare Pages edit permission |
+| `CLOUDFLARE_ACCOUNT_ID` | Yes (deploy) | | Cloudflare account ID |
+| `--project-name` | Yes (deploy) | `site-casco-digital` | Cloudflare Pages project |
+| GTM container ID | Yes | `GTM-PDG8MNZW` | Hardcoded in the GTM snippet of each page in `site/` |
+
+## Usage
+
+**Deploy `site/` to Cloudflare Pages:**
 
 ```bash
-source ~/.secrets/cloudflare.env
-CLOUDFLARE_API_TOKEN=$CF_TOKEN_PAGES CLOUDFLARE_ACCOUNT_ID=$CF_ACCOUNT_ID \
+CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<account-id> \
   npx wrangler pages deploy site --project-name=site-casco-digital
 ```
 
-Exige Node >= 22. O dominio chega ao Pages por CNAME (`cascodigital.com.br` e `www` →
-`site-casco-digital.pages.dev`).
-
-### suporte/ — servidor .46
+**Deploy `suporte/` to the support host:**
 
 ```bash
-rsync -a --chmod=F644 suporte/ h46:/dados/dockers/suporte/
+rsync -a --chmod=F644 suporte/ <support-host>:<web-root>/
 ```
 
-O nginx do container le como outro usuario: arquivo com modo `700` responde **403 na
-origem**. Por isso o `--chmod=F644`.
+`--chmod=F644` matters: nginx in the container reads files as a different user, and a file with mode
+`700` returns 403 at the origin.
 
-## Notas de producao
+| Path | What it is |
+|---|---|
+| `site/index.html` | Main single-page site (services, contact form, footer) |
+| `site/diagnostico.html` | E-mail domain audit and PC check tools |
+| `site/404.html` | Not-found page |
+| `site/assets/track.js` | `dataLayer` event tracking used by GTM |
+| `suporte/index.html` | Remote-support page with the agent download |
+| `gtm-casco.json` | Google Tag Manager container export (import in GTM to restore) |
 
-- Sem `404.html`, o Pages responde **200 com a home** em qualquer rota errada (soft 404).
-- `/pagina.html` responde **308** para a URL limpa `/pagina` — links internos, `canonical`
-  e `sitemap.xml` usam a forma sem `.html`.
-- Fontes: 1,73 MB de TTF viraram 105 KB de woff2 subsetado (latin), via `pyftsubset`.
+## Limitations
 
----
+- Site content is in Brazilian Portuguese only; there is no localization layer.
+- The contact form has no backend: it opens WhatsApp with the message pre-filled, so leads depend on the visitor sending it.
+- The PC check measures what a browser can see (for example `navigator.deviceMemory` is capped and coarse), so results are indicative only.
+- `suporte/` links to an agent binary that is not in the repo; the download returns 404 until it is placed on the host.
+- Deployments are manual; there is no CI.
 
-Desenvolvido com 🐢 (e cafe) por **Casco Digital**.
+## License
+
+Code: MIT. Site content and brand assets © Casco Digital, all rights reserved. See [LICENSE](LICENSE).

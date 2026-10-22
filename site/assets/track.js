@@ -1,11 +1,12 @@
-// Medicao: empurra eventos pro dataLayer. O GTM le daqui e repassa pro GA4 e pro Google Ads.
-// Eventos:
-//   whatsapp_click  -> qualquer link wa.me (cta_location = data-cta do link ou area da pagina)
-//   generate_lead   -> envio do formulario de contato (form_name)
-//   agent_download  -> clique em "Baixar agente" (cliente existente, NAO e conversao)
-//   tool_used       -> uso das ferramentas do diagnostico (tool_name)
-//   contact_click   -> link mailto e botoes copy do Contato (contact_type: email_link, email_copy,
-//                      whatsapp_copy, endereco_copy). NAO e conversao no Ads
+// Analytics: pushes events to the dataLayer. GTM reads them from there and forwards them to GA4 and Google Ads.
+// Events:
+//   whatsapp_click  -> any wa.me link (cta_location = the link's data-cta or the page area)
+//   generate_lead   -> contact form submission (form_name)
+//   agent_download  -> click on the remote-support agent download (existing customer, NOT a conversion)
+//   tool_used       -> use of the diagnostics page tools (tool_name)
+//   contact_click   -> mailto link and Contact copy buttons (contact_type: email_link, email_copy,
+//                      whatsapp_copy, endereco_copy). NOT an Ads conversion
+// Parameter values ('rodape', 'outro', 'endereco_copy', ...) are reported to GA4 as-is; do not rename.
 window.dataLayer = window.dataLayer || [];
 window.cascoTrack = function (event, params) {
   window.dataLayer.push(Object.assign({ event: event }, params || {}));

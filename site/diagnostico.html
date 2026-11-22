@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico de TI gratuito — SPF/DMARC e desempenho de PC · Casco Digital</title>
-<meta name="description" content="Duas ferramentas gratuitas e sem cadastro: Guardian audita a proteção do seu domínio contra fraude de e-mail (SPF, DKIM, DMARC) e o PC Inspector mede se os computadores do escritório ainda dão conta do recado.">
+<meta name="description" content="Duas ferramentas gratuitas e sem cadastro: Guardian audita a proteção do seu domínio contra fraude de e-mail (SPF, DMARC e MX) e o PC Inspector mede se os computadores do escritório ainda dão conta do recado.">
 <meta name="author" content="Casco Digital Informática">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B0B0B">
@@ -646,7 +646,7 @@ async function dnsQuery(name, type) {
 
 function parseTxtRecords(answer) {
     if (!answer) return [];
-    return answer.map(r => r.data.replace(/^"|"$/g, '').replace(/""/g, ''));
+    return answer.map(r => r.data.replace(/^"|"$/g, '').replace(/"\s*"/g, ''));
 }
 
 function analyzeSpf(data) {

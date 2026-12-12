@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="2048" height="2048">
+  <defs>
+    <clipPath id="casco-heptagon">
+      <polygon transform="translate(10, 25)" points="75,0 228,0 300,121.5 249,229.5 150,270 45,224.1 0,116.1"/>
+    </clipPath>
+    <pattern id="casco-stripes" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="51.5" height="70" fill="#FFC66C"/>
+      <rect x="51.5" y="0" width="18.5" height="70" fill="#413422"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="320" fill="url(#casco-stripes)" clip-path="url(#casco-heptagon)"/>
+</svg>

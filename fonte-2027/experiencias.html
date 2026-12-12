@@ -1,0 +1,63 @@
+<section class="section" id="antes-depois">
+  <div class="heading">
+    <h2>O escritório, <em>antes e depois.</em></h2>
+    <p>Arraste a lente sobre a mesa para ver para onde vão o e-mail e os arquivos.</p>
+  </div>
+  <div class="desk plate" id="desk">
+    <div class="deskLight"></div>
+    <div class="deskScene" id="beforeScene"></div>
+    <div class="deskScene afterScene" id="afterScene" aria-hidden="true"></div>
+    <div class="glassEdge" aria-hidden="true"><b>↔</b></div>
+    <input id="deskRange" type="range" min="0" max="100" value="10" aria-label="Proporção da mesa migrada para Microsoft 365">
+  </div>
+  <div class="deskLegend">
+    <span>Origem · escritório atual</span>
+    <output for="deskRange" id="deskPct">10% migrado</output>
+    <span>Destino · Microsoft 365</span>
+  </div>
+</section>
+
+<section class="section" id="orcamento">
+  <div class="heading">
+    <h2>Monte seu <em>pré-orçamento.</em></h2>
+    <p>Responda três perguntas rápidas. Você revisa o resumo antes de abrir o WhatsApp e recebe proposta com preço fechado.</p>
+  </div>
+  <form id="quote" class="plate">
+    <div class="qGrid">
+      <label>Onde está o e-mail hoje?
+        <select name="mail" required>
+          <option value="">Selecione a origem</option>
+          <option>Hospedagem do site (Locaweb, KingHost, HostGator, cPanel…)</option>
+          <option>Outro Microsoft 365 (troca de conta ou revenda)</option>
+          <option>Exchange antigo / servidor local</option>
+          <option>Outro provedor de e-mail</option>
+          <option>Ainda não sei</option>
+        </select>
+      </label>
+      <label>Quantas caixas de e-mail?
+        <input type="number" min="1" max="500" step="1" required name="boxes" placeholder="Ex.: 8">
+      </label>
+      <label>Onde estão os arquivos?
+        <select name="files" required>
+          <option value="">Selecione a origem</option>
+          <option>Servidor ou pasta na rede do escritório</option>
+          <option>Espalhados nos computadores da equipe</option>
+          <option>HD externo ou pendrive</option>
+          <option>Nuvem atual (Dropbox, OneDrive pessoal…)</option>
+          <option>Em vários lugares</option>
+          <option>Somente e-mail nesta migração</option>
+          <option>Ainda não sei</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn gold" type="submit">Revisar resumo →</button>
+  </form>
+  <div id="quoteReview" class="plate" hidden>
+    <label for="quoteText">Revise ou complemente a mensagem antes de abrir o WhatsApp</label>
+    <textarea id="quoteText" rows="5"></textarea>
+    <div class="buttons">
+      <button class="btn gold" id="quoteSend" type="button">Abrir no WhatsApp ↗</button>
+      <button type="button" class="btn" id="quoteEdit">Alterar respostas</button>
+    </div>
+  </div>
+</section>

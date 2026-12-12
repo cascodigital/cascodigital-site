@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="2048" height="2048">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#4A3820"/>
+      <stop offset="55%" stop-color="#1C1C17"/>
+      <stop offset="100%" stop-color="#101211"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feFlood flood-color="#FFB84D" flood-opacity=".45"/><feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="h"><polygon points="75,0 228,0 300,121.5 249,229.5 150,270 45,224.1 0,116.1"/></clipPath>
+    <pattern id="s" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect x="0" y="0" width="53" height="70" fill="#FFC66C"/>
+      <rect x="53" y="0" width="17" height="70" fill="#3A2E1E"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(1.36) translate(-150 -135)" filter="url(#glow)">
+    <rect x="-20" y="-20" width="340" height="310" fill="url(#s)" clip-path="url(#h)"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-# cascodigital-site-2026
+# cascodigital-site
 
 Source of the Casco Digital company website and its remote-support page: static, dependency-free HTML/CSS/JS for a Brazilian IT managed services provider.
 
@@ -50,8 +50,8 @@ browser --click/submit--> assets/track.js --dataLayer--> GTM --> GA4 / Google Ad
 1. Clone the repo:
 
    ```bash
-   git clone https://github.com/cascodigital/cascodigital-site-2026
-   cd cascodigital-site-2026
+   git clone https://github.com/cascodigital/cascodigital-site
+   cd cascodigital-site
    ```
 
 2. Serve the main site locally and open it in a browser:

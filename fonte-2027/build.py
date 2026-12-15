@@ -15,7 +15,8 @@ s404_orig = read_soup(repo / 'site/404.html')
 su_orig = read_soup(repo / 'suporte/index.html')
 
 SITE_URL = 'https://cascodigital.com.br/'
-SUPPORT_URL = 'https://suporte.cascodigital.com.br/'
+SUPPORT_URL = 'https://cascodigital.com.br/suporte/'  # Central no Pages (fora do .46) desde 14/12/2026
+AGENT_URL = 'https://static.cascodigital.com.br/suporte_casco.exe'  # R2 casco-assets (Cloudflare), nao o .46
 WA_URL = 'https://wa.me/5551992413388'
 WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 14.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3c-.9-1.4-1.3-3-1.3-4.6 0-4.6 3.7-8.3 8.3-8.3 4.6 0 8.3 3.7 8.3 8.3s-3.5 8.4-8.1 8.4z"/></svg>'
 
@@ -37,6 +38,7 @@ for sub in ['site', 'suporte']:
 shutil.copy2(root / 'casco-source.webp', root / 'site/assets/casco.webp')
 shutil.copy2(root / 'brand-kit/casco-id-og-1200x630.jpg', root / 'site/assets/og-image.jpg')
 shutil.copy2(root / 'experiencia.js', root / 'site/assets/experiencia.js')
+shutil.copy2(root / '_worker.js', root / 'site/_worker.js')
 shutil.copy2(repo / 'site/robots.txt', root / 'site/robots.txt')
 shutil.copy2(repo / 'site/sitemap.xml', root / 'site/sitemap.xml')
 
@@ -67,7 +69,7 @@ def foot_html(base):
         f'<span>Porto Alegre · RS · desde 2025</span>'
         f'<a href="{base}diagnostico">Diagnóstico</a>'
         f'<a href="{SUPPORT_URL}">Suporte remoto</a>'
-        f'<a href="{SUPPORT_URL}suporte_casco.exe" download data-cta="rodape">Baixar agente ↓</a>'
+        f'<a href="{AGENT_URL}" download data-cta="rodape">Baixar agente ↓</a>'
         f'<a href="https://github.com/cascodigital/bananaphone" target="_blank" rel="noopener">BananaPhone ↗</a>'
         f'<a href="https://github.com/cascodigital/m365-admin-toolkit" target="_blank" rel="noopener">Scripts M365 ↗</a>'
         f'</footer>'
@@ -113,6 +115,24 @@ TEXT_FIXES = [
     ('Mais de 15 anos cuidando de e-mail, servidores e arquivos de escritórios. Quem faz o levantamento é quem executa a migração',
      'Quem atende trabalha com e-mail, servidores e arquivos de escritórios desde 2012. A Casco nasceu em 2025, e quem faz o levantamento é quem executa a migração'),
     ('Casco Digital — consultoria em M365 e infraestrutura', 'Casco Digital — migração de e-mail e arquivos para o Microsoft 365'),
+    # 14/12/2026 — Eduardo: "escritorio" segmentava so contabilidade/advocacia; a Casco atende qualquer negocio
+    ('para escritórios e pequenas empresas', 'para pequenas empresas, clínicas, consultórios e escritórios'),
+    ('E-mail e arquivos do escritório no Microsoft 365', 'E-mail e arquivos da sua empresa no Microsoft 365'),
+    ('<h1>Seu escritório<br/>no <em>365.</em></h1>', '<h1>Sua empresa<br/>no <em>365.</em></h1>'),
+    ('às pastas espalhadas no escritório,', 'às pastas espalhadas pela empresa,'),
+    ('A pasta do escritório que hoje mora', 'A pasta da empresa que hoje mora'),
+    ('<h2>O escritório, <em>antes e depois.</em></h2>', '<h2>A empresa, <em>antes e depois.</em></h2>'),
+    ('Origem · escritório atual', 'Origem · como está hoje'),
+    ('Servidor ou pasta na rede do escritório', 'Servidor ou pasta na rede da empresa'),
+    ('arquivos de escritórios desde 2012', 'arquivos de empresas, clínicas e escritórios desde 2012'),
+    ('A estrutura de pastas do escritório recriada', 'A estrutura de pastas da empresa recriada'),
+    ('As dúvidas que todo escritório tem antes', 'As dúvidas que toda empresa tem antes'),
+    ('O escritório fica sem e-mail durante a migração?', 'A equipe fica sem e-mail durante a migração?'),
+    ('Para o escritório ter uma pasta só,', 'Para a empresa ter uma pasta só,'),
+    ('os computadores do escritório ainda dão conta', 'os computadores da empresa ainda dão conta'),
+    ('se os PCs do escritório estão segurando', 'se os PCs da empresa estão segurando'),
+    ('adaptador de vídeo para uso no escritório.', 'adaptador de vídeo para o uso do dia a dia.'),
+    ('a partir de Porto Alegre para escritórios em todo o Brasil.', 'a partir de Porto Alegre para empresas, clínicas, consultórios e escritórios em todo o Brasil.'),
 ]
 KNOWS = '"knowsAbout": ["Microsoft 365","Exchange Online","SharePoint","OneDrive","Migração de e-mail","SPF, DKIM e DMARC"],'
 OFFERS = """"hasOfferCatalog": {
@@ -408,10 +428,10 @@ su_body = (
     <h2>Agente de suporte</h2>
     <p>Baixe e execute no computador Windows durante o atendimento combinado com a Casco Digital.</p>
     <div class="pills">
-      <span>Windows</span><span>37 MB</span><span>Sem instalação</span><span>Sem cadastro</span>
+      <span>Windows</span><span>34 MB</span><span>Sem instalação</span><span>Sem cadastro</span>
     </div>
   </div>
-  <a class="btn gold lg" data-cta="central_suporte" href="suporte_casco.exe" download>Baixar agente ↓</a>
+  <a class="btn gold lg" data-cta="central_suporte" href="''' + AGENT_URL + '''" download>Baixar agente ↓</a>
 </section>
 <section class="section">
   <h2>Três passos, <em>um minuto.</em></h2>
@@ -435,14 +455,19 @@ su_body = (
 </main>'''
 )
 
+(root / 'site/suporte').mkdir(parents=True, exist_ok=True)
 write_page(
-    root / 'suporte/index.html',
+    root / 'site/suporte/index.html',
     su_orig,
     SITE_URL,
     su_body,
-    asset_prefix='assets/',
+    asset_prefix='/assets/',
     floating_wa='Olá, Casco Digital! Estou na Central de Suporte e preciso de ajuda.'
 )
+_sp = root / 'site/suporte/index.html'
+_h = _sp.read_text().replace('https://suporte.cascodigital.com.br/', SUPPORT_URL)
+_h = re.sub(r'(href|src)="(apple-touch-icon\.png|favicon\.ico)', r'\1="/\2', _h)
+_sp.write_text(_h)
 
 # ── 4) 404 (site/404.html) ─────────────────────────────────────────────────
 s404_body = (
